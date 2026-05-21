@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCS Treasure Chest - Student Archive</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="header-left">
+            <img src="treasure_chest.png" alt="CCS Logo" class="nav-logo">
+            <span class="nav-title">CCS Treasure Chest</span>
+        </div>
+        <div class="profile-container">
+            <div class="profile-circle-white">
+                <i class="fa-solid fa-user user-icon-black"></i>
+            </div>
+            <span class="role-text-brown">Student</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                    <li class="active"><a href="lootbag.html"><i class="fa-solid fa-box-archive"></i> Lootbag</a></li>
+                    <li><a href="upload.html"><i class="fa-solid fa-upload"></i> Upload</a></li>
+                </ul>
+            </nav>
+            <div class="logout-section">
+                <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="archive-main-wrapper">
+                <div class="archive-title-header">
+                    <h1>My Lootbag</h1>
+                    <p>All Files in your Lootbag</p>
+                </div>
+
+                <div class="archive-actions-row">
+                    <button class="archive-btn-orange"><i class="fa-solid fa-download"></i> Download Selection</button>
+                    <button class="archive-btn-orange"><i class="fa-solid fa-pen"></i> Rename</button>
+                </div>
+
+                <div class="archive-display">
+                    <div class="empty-state-box">No Files Uploaded</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Logout Modal Overlay -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-card">
+            <div class="modal-icon">?</div>
+            
+            <h2>Confirm Logout</h2>
+            <p>Are you sure you want to exit the application?</p>
+            
+            <div class="modal-buttons">
+                <button class="btn-logout-anyway" onclick="logout()">Log Out Anyway</button>
+                <button class="btn-cancel" onclick="closeLogoutModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module" src="ani.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const displayArea = document.querySelector('.archive-display');
+            const uploads = JSON.parse(localStorage.getItem('ccs_uploads')) || [];
+
+            if (displayArea && uploads.length > 0) {
+                displayArea.innerHTML = ""; // Clear "No Files"
+                uploads.forEach(item => {
+                    displayArea.innerHTML += `
+                        <div class="file-card" style="padding: 20px; background: #f5e7d9; margin-bottom: 10px; border-radius: 10px; display:flex; align-items:center;">
+                            <i class="fa-solid fa-file-pdf" style="font-size: 24px; color: #5a6d7a;"></i>
+                            <span style="margin-left: 15px; font-weight: bold;">${item.name}</span>
+                            <span style="margin-left:auto; color: #e87a2d;">${item.status}</span>
+                        </div>
+                    `;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
